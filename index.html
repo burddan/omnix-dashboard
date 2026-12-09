@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>omnix</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23080808'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23f0f0f0' stroke-width='2'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%2390ee90'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/xga.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/redaction20.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/dotgothic16-subset.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- ascii.rest (MIT, cópia local em vendor/): baixa os módulos já no começo, em paralelo -->
+  <link rel="modulepreload" href="vendor/ascii.rest/ascii.js" />
+  <link rel="modulepreload" href="vendor/ascii.rest/library.js" />
+  <link rel="modulepreload" href="vendor/ascii.rest/mount.js" />
+  <link rel="modulepreload" href="vendor/ascii.rest/banner.js" />
+  <link rel="modulepreload" href="vendor/ascii.rest/width.js" />
+  <link rel="modulepreload" href="vendor/ascii.rest/pieces/torus-knot.js" />
+  <link rel="modulepreload" href="pieces/orangepi5.js" />
+  <link rel="modulepreload" href="pieces/navi.js" />
+  <link rel="modulepreload" href="pieces/glitch.js" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="desktop">
+    <div class="stage">
+      <div class="hosts" id="hosts"></div>
+
+      <div class="stage-line">
+        <span class="dim" id="last-probe"></span>
+      </div>
+    </div>
+  </main>
+
+  <div class="manual">
+    <div class="manual-title">keybinds</div>
+    <div class="manual-item"><span class="manual-key">r</span> probe again</div>
+    <div class="manual-item"><span class="manual-key">click addr/dns</span> copy</div>
+  </div>
+
+  <script type="module" src="vendor/ascii.rest/ascii.js"></script>
+  <script src="cmatrix.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

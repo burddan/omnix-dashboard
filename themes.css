@@ -1,0 +1,53 @@
+/* =============================================
+   TEMA ATIVO — mesmo esquema do aboutme-site
+   (estilo pywal: mexa só nas cores base)
+   ============================================= */
+:root {
+  /* paleta base — dither b&w */
+  --color0: #080808;   /* fundo principal */
+  --color1: #141414;   /* superfície (janelas, barra) */
+  --color2: #2c2c2c;   /* superfície destacada (~25% dither) */
+  --color3: #aaaaaa;   /* acento (titlebar da barra, ~50% dither) */
+  --color4: #f0f0f0;   /* foreground / texto principal */
+  --color5: #ffffff;   /* brilhante (prompt) */
+  --color6: #888888;   /* texto secundário (~33% dither) */
+  --color7: #1e1e1e;   /* separadores / bordas */
+
+  /* cores de estado — as mesmas do boot screen do aboutme */
+  --ok:    #90ee90;    /* host online — verde claro */
+  --fail:  #cc241d;    /* host offline  (.cmd-error) */
+  --warn:  #d79921;    /* probing       (.boot-warn) */
+
+  /* cmatrix (vps1) */
+  --matrix:      #00cd00;   /* verde de terminal (xterm color2) */
+  --matrix-head: #ffffff;   /* cabeça do fio */
+
+  /* mapeamento semântico */
+  --bg:                var(--color0);
+  --bar-bg:            var(--color1);
+  --bar-title-bg:      var(--color3);
+  --bar-text:          var(--color6);
+  --bar-title-text:    var(--color4);
+
+  --tag-color:         var(--color6);
+  --tag-hover-bg:      var(--color2);
+  --tag-hover-color:   var(--color4);
+  --tag-active-bg:     var(--color2);
+  --tag-active-color:  var(--color5);
+
+  --status-text:       var(--color6);
+  --separator:         var(--color7);
+
+  --win-bg:            rgba(14, 14, 14, 0.55); /* transparência da janela */
+  --win-border:        var(--color2);
+  --win-titlebar-bg:   var(--color7);
+  --win-title-text:    var(--color6);
+
+  --terminal-text:     var(--color6);
+  --prompt-color:      var(--color5);
+  --typed-color:       var(--color4);
+  --cursor-color:      var(--color5);
+
+  --key-color:         var(--color4);
+  --art-color:         var(--color5);
+}

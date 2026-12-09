@@ -1,0 +1,312 @@
+/* fontes do aboutme-site, convertidas pra woff2; dotgothic cortada
+   só pros glifos usados (kana + alguns kanji) */
+@font-face { font-family: 'XGA';         src: url('fonts/xga.woff2') format('woff2');                 font-display: block; }
+/* a XGA não tem o ´ (U+00B4): só ele vem de uma mono do sistema com a mesma largura (0.6em) */
+@font-face { font-family: 'XGA'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Nimbus Mono PS'); unicode-range: U+00B4; }
+@font-face { font-family: 'DotGothic';   src: url('fonts/dotgothic16-subset.woff2') format('woff2');  font-display: block; }
+@font-face { font-family: 'Redaction20'; src: url('fonts/redaction20.woff2') format('woff2');         font-display: block; }
+@font-face { font-family: 'Redaction35'; src: url('fonts/redaction35.woff2') format('woff2');         font-display: block; }
+@font-face { font-family: 'Redaction50'; src: url('fonts/redaction50.woff2') format('woff2');         font-display: block; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--terminal-text);
+  font-family: 'XGA', monospace;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: url('data:image/x-icon;base64,AAACAAEAICACAAAAAAAwAQAAFgAAACgAAAAgAAAAQAAAAAEAAQAAAAAAgAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAA////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAMAAAAGAAAABgAAAAwAAAEMAAABmAAAAdgAAAH4AAAB/wAAAf4AAAH8AAAB+AAAAfAAAAHgAAABwAAAAYAAAAEAAAAAAAAAA/////////////////////////////////////////////////////////////////z////4f///+H////D///3w///84f///EH///wD///8A////AA///wAf//8AP///AH///wD///8B////A////wf///8P////H////z////8='), auto;
+}
+
+/* scanlines CRT na tela inteira */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === DESKTOP === */
+.desktop {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: 32px 24px;
+  scrollbar-width: none;
+}
+
+.desktop::-webkit-scrollbar { display: none; }
+
+.stage {
+  margin: auto;                    /* centraliza vertical e horizontal */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stage-line {
+  font-size: 18px;
+  line-height: 1.6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dim        { color: var(--tag-color); }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* === HOSTS === */
+/* 4 numa linha quando cabe; senão 2x2 (nunca 3+1); celular: 1 coluna */
+.hosts {
+  display: grid;
+  grid-template-columns: repeat(4, 360px);
+  gap: 28px;
+}
+
+@media (max-width: 1580px) {
+  .hosts { grid-template-columns: repeat(2, 360px); }
+}
+
+@media (max-width: 820px) {
+  .hosts { grid-template-columns: 360px; }
+}
+
+.host {
+  --state: var(--warn);
+  position: relative;
+  width: 360px;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+}
+
+.host[data-state="up"]   { --state: var(--ok); }
+.host[data-state="down"] { --state: var(--fail); }
+
+.host-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  padding: 0 10px;
+  background: var(--win-titlebar-bg);
+  border-bottom: 1px solid var(--win-border);
+  font-size: 16px;
+  color: var(--win-title-text);
+}
+
+.badge {
+  color: var(--state);
+  white-space: pre;
+}
+
+/* faixa de estado no topo da janela: 2px na cor do estado */
+.host::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 2px;
+  background: var(--state);
+  z-index: 1;
+}
+
+.host-body {
+  position: relative;
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* caixa de altura fixa: as artes têm alturas diferentes, mas nome/info alinham entre os cards */
+.host-art-box {
+  height: calc(18 * 12px * 1.2);    /* = altura da arte lg (18 linhas) */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.host-art {
+  font-family: 'XGA', monospace;
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--art-color);
+  white-space: pre;
+}
+
+/* arte de neofetch (37×18): célula XGA é 0.6em, line-height 1.2 devolve a proporção de terminal */
+.host-art-lg {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* <ascii-art> (ascii.rest): as peças contam com célula 1:2; XGA tem 0.6em de largura,
+   então line-height ~1.2. O tamanho é por host, pra caber na caixa de 259px */
+#host-nexus .host-ascii {          /* torus-knot 60×28 (1.15 pra caber) */
+  font-size: 8px;
+  line-height: 1.15;
+}
+#host-navi .host-ascii {           /* pieces/navi.js 37×18: 18 × 12 × 1.2 = 259 */
+  font-size: 12px;
+  line-height: 1.2;
+}
+#host-orangepi5 .host-ascii {      /* pieces/orangepi5.js 37×21: 21 × 10 × 1.2 = 252 */
+  font-size: 10px;
+  line-height: 1.2;
+}
+.host-ascii > pre {
+  font-family: 'XGA', monospace;   /* o padrão do ascii.rest é ui-monospace */
+  line-height: inherit;
+}
+
+/* vps1: <c-matrix> (cmatrix.js) — 44×18 na grade da arte lg, cabe certinho na caixa */
+.host c-matrix { color: var(--matrix); }
+.host c-matrix b { color: var(--matrix-head); }
+.host[data-state="down"] c-matrix { color: var(--color6) !important; }   /* ganha do color="" */
+.host[data-state="down"] c-matrix :is(b, i) { color: inherit; }
+
+.led { color: var(--state); }
+.host[data-state="up"] .led { animation: blink 1.6s step-end infinite; }
+
+.host-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: 'Redaction20', serif;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--color5);
+}
+
+.host-jp {
+  font-family: 'DotGothic', monospace;
+  font-size: 16px;
+  color: var(--tag-color);
+  opacity: 0.85;
+}
+
+.host-sep {
+  color: var(--tag-color);
+  font-size: 16px;
+  line-height: 1;
+  margin-top: -4px;
+}
+
+.host-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.k { color: var(--key-color); }
+.v { color: var(--terminal-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-state { color: var(--state); }
+
+.copyable { cursor: pointer; }
+.copyable:hover { color: var(--prompt-color); text-decoration: underline; }
+
+/* histórico: 1 célula por hora, últimas 24h */
+.history {
+  align-self: flex-start;          /* largura = largura das células, eixo alinha com elas */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.history-cells {
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 3px;
+  white-space: pre;
+  color: var(--color4);
+}
+
+.cell-down { color: var(--color2); }
+.cell-wait { color: var(--color7); }
+
+.history-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color6);
+  opacity: 0.8;
+}
+
+/* --- estado: offline — a máquina "decai" --- */
+.host[data-state="down"] .host-name {
+  font-family: 'Redaction50', serif;
+  color: var(--color6);
+}
+
+.host[data-state="down"] .host-art { color: var(--color6); }
+
+/* dither 50% (xadrez 1px) por cima do corpo da janela */
+.host[data-state="down"] .host-body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-conic-gradient(rgba(0, 0, 0, 0.45) 0 25%, transparent 0 50%);
+  background-size: 2px 2px;
+  pointer-events: none;
+}
+
+/* --- estado: probing --- */
+.host[data-state="probe"] .host-name {
+  font-family: 'Redaction35', serif;
+  color: var(--color4);
+}
+
+.host[data-state="probe"] .v:not(.v-static):not(.v-state) { color: var(--color2); }
+
+/* === MANUAL (canto inferior direito, igual ao aboutme) === */
+.manual {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  padding: 10px 14px;
+  font-size: 17px;
+  color: var(--terminal-text);
+  z-index: 5;
+  backdrop-filter: blur(4px);
+}
+
+.manual-title {
+  color: var(--bar-title-bg);
+  margin-bottom: 6px;
+  letter-spacing: 0.1em;
+}
+
+.manual-item { display: flex; gap: 8px; color: var(--tag-color); }
+.manual-key  { color: var(--prompt-color); white-space: nowrap; }
+
+/* abaixo de ~1600px o manual encosta nas janelas */
+@media (max-width: 1600px) {
+  .manual { display: none; }
+}
+
+/* acessibilidade: sem piscar */
+@media (prefers-reduced-motion: reduce) {
+  .host[data-state="up"] .led { animation: none; }
+}
