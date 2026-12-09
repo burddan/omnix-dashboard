@@ -20,20 +20,19 @@ const HOSTS = [
 //  Deve resolver com:
 //  {
 //    online:   boolean,
-//    ping:     number | null,   // ms
 //    uptime:   number | null,   // segundos (quando online)
 //    lastSeen: number | null,   // timestamp ms (quando offline)
 //    history:  boolean[24],     // 1 por hora, da mais antiga pra agora
 //  }
 // =============================================
 const DEMO = {
-  nexus:     { online: true,  ping: 14,   uptime: 4 * 86400 + 7 * 3600 + 12 * 60, lastSeen: null,
+  nexus:     { online: true,  uptime: 4 * 86400 + 7 * 3600 + 12 * 60, lastSeen: null,
                history: '111111111111111011111111' },
-  navi:      { online: true,  ping: 1,    uptime: 5 * 3600 + 23 * 60,             lastSeen: null,
+  navi:      { online: true,  uptime: 5 * 3600 + 23 * 60,             lastSeen: null,
                history: '111111111111000000111111' },
-  accela:    { online: false, ping: null, uptime: null, lastSeen: Date.now() - (2 * 3600 + 14 * 60) * 1000,
+  accela:    { online: false, uptime: null, lastSeen: Date.now() - (2 * 3600 + 14 * 60) * 1000,
                history: '111111111111111111111000' },
-  cyberia:   { online: true,  ping: 38,   uptime: 41 * 86400 + 3 * 3600 + 51 * 60, lastSeen: null,
+  cyberia:   { online: true,  uptime: 41 * 86400 + 3 * 3600 + 51 * 60, lastSeen: null,
                history: '111111111111111111111111' },
 };
 
@@ -41,11 +40,11 @@ async function probe(host) {
   const d = DEMO[host.id];
   const r = { ...d, history: [...d.history].map(c => c === '1') };
   if (CONFIG.demoAll === 'down' && r.online) {
-    Object.assign(r, { online: false, ping: null, uptime: null, lastSeen: Date.now() - 4 * 60 * 1000 });
+    Object.assign(r, { online: false, uptime: null, lastSeen: Date.now() - 4 * 60 * 1000 });
     r.history[23] = false;                     // caiu nesta última hora
   }
   if (CONFIG.demoAll === 'up' && !r.online) {
-    Object.assign(r, { online: true, ping: 6, uptime: 12 * 60, lastSeen: null });
+    Object.assign(r, { online: true, uptime: 12 * 60, lastSeen: null });
     r.history[23] = true;                      // voltou nesta última hora
   }
   return r;
@@ -119,7 +118,6 @@ function hostTemplate(h) {
       <span class="k">addr</span>  <span class="v v-static copyable" data-f="addr" title="click to copy">${h.addr}</span>
       <span class="k">dns</span>   <span class="v v-static copyable" title="click to copy">${h.dns}</span>
       <span class="k">os</span>    <span class="v v-static">${h.os}</span>
-      <span class="k">ping</span>  <span class="v" data-f="ping"></span>
       <span class="k" data-f="timeKey">uptime</span><span class="v" data-f="time"></span>
     </div>
     <div class="history">
@@ -143,7 +141,6 @@ function updateHost(h) {
   if (!r) {
     el.dataset.state = 'probe';
     f('status').textContent = 'probing';
-    f('ping').textContent   = '...';
     f('time').textContent   = '...';
     // primeiro probe: placeholder pra faixa não colapsar; num refresh mantém o histórico antigo
     if (!f('history').textContent) f('history').innerHTML = `<span class="cell-wait">${'░'.repeat(24)}</span>`;
@@ -158,7 +155,6 @@ function updateHost(h) {
   }
   el.querySelector('.badge').textContent = r.online ? BADGE.up : BADGE.down;
   f('status').textContent  = r.online ? 'online' : 'offline';
-  f('ping').textContent    = r.online && r.ping != null ? `${r.ping} ms` : 'timeout';
   f('timeKey').textContent = r.online ? 'uptime' : 'seen';
   f('time').textContent    = r.online
     ? (r.uptime != null ? fmtUptime(r.uptime) : '—')
@@ -205,9 +201,30 @@ function probeAll(visible) {
     updateLastProbe();
     return [h, r];
   }));
-  Promise.all(jobs).then(() => { lastProbe = new Date(); updateLastProbe(); saveCache(); });
+  Promise.allSettled(jobs).then(res => {
+    conn.probes = res.some(x => x.status === 'fulfilled');   // nenhum respondeu = backend fora
+    updateConn();
+    if (!conn.probes) return;
+    lastProbe = new Date(); updateLastProbe(); saveCache();
+  });
   return jobs;
 }
+
+// =============================================
+//  sem conexão
+// =============================================
+// a tela NO CONNECTION aparece quando o navegador fica offline ou quando
+// nenhum probe responde (probe() rejeitou pra todos os hosts). some sozinha
+// quando a conexão volta. ?noconn na URL força a tela, só pra ver.
+const conn = { browser: navigator.onLine, probes: true };
+const FORCE_NOCONN = new URLSearchParams(location.search).has('noconn');
+
+function updateConn() {
+  document.body.toggleAttribute('data-noconn', FORCE_NOCONN || !conn.browser || !conn.probes);
+}
+
+addEventListener('offline', () => { conn.browser = false; updateConn(); });
+addEventListener('online',  () => { conn.browser = true;  updateConn(); probeAll(false); });
 
 // =============================================
 //  interação
@@ -246,6 +263,7 @@ document.addEventListener('keydown', e => {
 // =============================================
 //  init
 // =============================================
+updateConn();     // já abre na tela certa se estiver offline (ou com ?noconn)
 loadCache();
 render();
 probeAll(false);

@@ -301,6 +301,34 @@ body::before {
 .manual-item { display: flex; gap: 8px; color: var(--tag-color); }
 .manual-key  { color: var(--prompt-color); white-space: nowrap; }
 
+/* === SEM CONEXÃO ===
+   tela inteira, por baixo das scanlines (z 9999) pra pegar o CRT também;
+   pisca mesmo com "reduzir movimento" (o Windows do navi deixa isso ligado) */
+.no-conn {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+}
+
+body[data-noconn] .no-conn { display: flex; }
+body[data-noconn] :is(.desktop, .manual) { visibility: hidden; }
+
+.no-conn-text {
+  font-size: 64px;                 /* múltiplos de 16: a XGA fica nítida */
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--fail);
+  text-shadow: 0 0 14px rgba(204, 36, 29, 0.55);   /* brilho de fósforo */
+  animation: blink 1.2s step-end infinite;
+}
+
+@media (min-width: 1200px) { .no-conn-text { font-size: 96px; } }
+@media (max-width: 600px)  { .no-conn-text { font-size: 32px; } }
+
 /* abaixo de ~1600px o manual encosta nas janelas */
 @media (max-width: 1600px) {
   .manual { display: none; }
