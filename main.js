@@ -11,8 +11,8 @@ const CONFIG = {
 const HOSTS = [
   { id: 'nexus',     jp: 'ネクサス',     os: 'linux',            addr: '100.72.123.5',  dns: 'nexus.wired',     ascii: { piece: 'torus-knot' } },
   { id: 'navi',      jp: 'ナビ',         os: 'windows 11 · wsl', addr: '100.96.76.110', dns: 'navi.wired',      ascii: { src: 'pieces/navi.js' } },
-  { id: 'orangepi5', jp: 'オレンジパイ', os: 'linux · arm64',    addr: '—',             dns: 'orangepi5.wired', ascii: { src: 'pieces/orangepi5.js', mono: true } },
-  { id: 'vps1',      jp: 'ブイピーエス', os: 'linux',            addr: '—',             dns: 'vps1.wired',      anim: 'cmatrix' },
+  { id: 'accela',    jp: 'アクセラ',     os: 'linux · arm64',    addr: '—',             dns: 'accela.wired',    ascii: { src: 'pieces/accela.js', mono: true } },
+  { id: 'cyberia',   jp: 'サイベリア',   os: 'linux',            addr: '—',             dns: 'cyberia.wired',   anim: 'cmatrix' },
 ];
 
 // =============================================
@@ -31,9 +31,9 @@ const DEMO = {
                history: '111111111111111011111111' },
   navi:      { online: true,  ping: 1,    uptime: 5 * 3600 + 23 * 60,             lastSeen: null,
                history: '111111111111000000111111' },
-  orangepi5: { online: false, ping: null, uptime: null, lastSeen: Date.now() - (2 * 3600 + 14 * 60) * 1000,
+  accela:    { online: false, ping: null, uptime: null, lastSeen: Date.now() - (2 * 3600 + 14 * 60) * 1000,
                history: '111111111111111111111000' },
-  vps1:      { online: true,  ping: 38,   uptime: 41 * 86400 + 3 * 3600 + 51 * 60, lastSeen: null,
+  cyberia:   { online: true,  ping: 38,   uptime: 41 * 86400 + 3 * 3600 + 51 * 60, lastSeen: null,
                history: '111111111111111111111111' },
 };
 

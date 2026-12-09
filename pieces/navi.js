@@ -23,6 +23,6 @@ const ART = [
   "          `\"-\"´       `\"-\"´",
 ].join('\n');
 
-// a cada 3s, no mesmo ritmo do brilho do orangepi5 (que passa de 0.5 a 2.5 a cada 3s);
+// a cada 3s, no mesmo ritmo do brilho do accela (que passa de 0.5 a 2.5 a cada 3s);
 // start 2.6: a rajada (0.75s) cabe na folga entre um brilho e outro, os dois nunca juntos
 export default glitch(ART, { name: 'navi', every: 3, start: 2.6 });

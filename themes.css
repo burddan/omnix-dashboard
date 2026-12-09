@@ -18,7 +18,7 @@
   --fail:  #cc241d;    /* host offline  (.cmd-error) */
   --warn:  #d79921;    /* probing       (.boot-warn) */
 
-  /* cmatrix (vps1) */
+  /* cmatrix (cyberia) */
   --matrix:      #00cd00;   /* verde de terminal (xterm color2) */
   --matrix-head: #ffffff;   /* cabeça do fio */
 

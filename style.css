@@ -167,7 +167,7 @@ body::before {
   font-size: 12px;
   line-height: 1.2;
 }
-#host-orangepi5 .host-ascii {      /* pieces/orangepi5.js 37×21: 21 × 10 × 1.2 = 252 */
+#host-accela .host-ascii {         /* pieces/accela.js 37×21: 21 × 10 × 1.2 = 252 */
   font-size: 10px;
   line-height: 1.2;
 }
@@ -176,7 +176,7 @@ body::before {
   line-height: inherit;
 }
 
-/* vps1: <c-matrix> (cmatrix.js) — 44×18 na grade da arte lg, cabe certinho na caixa */
+/* cyberia: <c-matrix> (cmatrix.js) — 44×18 na grade da arte lg, cabe certinho na caixa */
 .host c-matrix { color: var(--matrix); }
 .host c-matrix b { color: var(--matrix-head); }
 .host[data-state="down"] c-matrix { color: var(--color6) !important; }   /* ganha do color="" */

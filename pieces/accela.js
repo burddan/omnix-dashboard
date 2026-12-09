@@ -1,6 +1,6 @@
-// peça do orangepi5, feita no https://ascii.rest/make/ (colada pelo burddan)
+// peça do accela (orange pi 5), feita no https://ascii.rest/make/ (colada pelo burddan)
 // segue o contrato de peça do ascii.rest: exporta meta + uma função default.
-// uso: <ascii-art src="pieces/orangepi5.js" mono></ascii-art>   (sem mono: canvas colorido)
+// uso: <ascii-art src="pieces/accela.js" mono></ascii-art>   (sem mono: canvas colorido)
 
 export const meta = {
   name: "images",
